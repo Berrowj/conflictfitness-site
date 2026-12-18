@@ -932,6 +932,81 @@
       scroll-margin-top: var(--space-8);
     }
 
+    .classes-section {
+      padding-top: var(--section-space);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      max-width: 100%;
+      gap: 1px;
+      background: var(--color-paper);
+    }
+
+    .class-card {
+      position: relative;
+      min-width: 0;
+      min-height: clamp(460px, 42vw, 720px);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .class-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: contrast(1.04) saturate(.88);
+    }
+
+    .class-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 18%, var(--scrim-coach-1) 46%, var(--scrim-coach-2) 95%);
+      pointer-events: none;
+    }
+
+    .class-copy {
+      position: absolute;
+      z-index: 2;
+      right: clamp(20px, 2.4vw, 44px);
+      left: clamp(20px, 2.4vw, 44px);
+      bottom: clamp(24px, 3vw, 52px);
+    }
+
+    .class-copy h3 {
+      margin-bottom: var(--space-2);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(32px, 3.4vw, 64px);
+      line-height: 1.04;
+      text-transform: uppercase;
+    }
+
+    .class-meta {
+      margin-bottom: var(--space-2);
+      color: var(--color-ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .class-desc {
+      max-width: 36ch;
+      color: var(--color-ink-2);
+      font-size: clamp(14px, 1.02vw, 16px);
+      line-height: 1.5;
+    }
+
     .coaches {
       padding-top: var(--section-space);
       background: var(--color-paper);
@@ -1651,6 +1726,19 @@
         justify-self: end;
       }
 
+      .class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .class-card {
+        min-height: 460px;
+      }
+
+      .class-copy {
+        left: 16px;
+        right: 16px;
+      }
+
       .coach {
         min-height: 500px;
       }
@@ -1868,6 +1956,30 @@
       .pricing-actions {
         flex-direction: column;
         align-items: stretch;
+      }
+
+      .class-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .class-card {
+        min-height: 0;
+        aspect-ratio: 3 / 4;
+      }
+
+      .class-copy {
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: 28px;
+      }
+
+      .class-copy h3 {
+        font-size: clamp(38px, 9.5vw, 64px);
+      }
+
+      .class-desc {
+        font-size: 15px;
       }
 
       .coach-strip {
@@ -2234,6 +2346,10 @@
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
             Timetable
           </a>
+          <a class="menu-link" href="#classes" data-preview="assets/col-women-pads.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Classes
+          </a>
           <a class="menu-link" href="#memberships" data-preview="assets/col-pt-pads.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
             Memberships
@@ -2287,7 +2403,7 @@
       <div class="hero-stage">
         <div class="hero-copy">
           <h1 class="hero-display" id="heroHeading">Muay Thai &amp; Kickboxing</h1>
-          <p class="hero-lede">Beginners, women, kids 7 to 12, and PT in Old Woking.</p>
+          <p class="hero-lede">All levels welcome in Old Woking. Check our classes below.</p>
         </div>
       </div>
 
@@ -2316,7 +2432,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="display" id="timetableHeading">Timetable.</h2>
-          <span class="section-index mono" aria-hidden="true">01 / 04</span>
+          <span class="section-index mono" aria-hidden="true">01 / 05</span>
         </div>
 
         <div class="filters" role="group" aria-label="Filter timetable">
@@ -2342,47 +2458,47 @@
             <tr data-category="kids">
               <th scope="row">Mon</th>
               <td class="time">17:30-18:30</td>
-              <td class="class-name">Kids K1 &amp; Thai <small>Ages 7 to 12</small></td>
+              <td class="class-name">Kids K1 &amp; Thai <small>Ages 7 to 12, mixed</small></td>
             </tr>
             <tr data-category="adults">
               <th scope="row">Mon</th>
               <td class="time">19:00-20:00</td>
-              <td class="class-name">K1 &amp; Thai</td>
+              <td class="class-name">K1 &amp; Thai <small>Beginners, mixed M/F</small></td>
             </tr>
             <tr data-category="kids">
               <th scope="row">Tue</th>
               <td class="time">19:00-20:00</td>
-              <td class="class-name">Strength &amp; Conditioning</td>
+              <td class="class-name">Strength &amp; Conditioning <small>Beginners welcome, mixed M/F</small></td>
             </tr>
             <tr data-category="adults">
               <th scope="row">Wed</th>
               <td class="time">18:30-20:00</td>
-              <td class="class-name">K1 &amp; Thai</td>
+              <td class="class-name">K1 &amp; Thai <small>Beginners, mixed M/F</small></td>
             </tr>
             <tr data-category="clinch">
               <th scope="row">Thu</th>
               <td class="time">18:00-19:00</td>
-              <td class="class-name">Clinch</td>
+              <td class="class-name">Clinch <small>Mixed M/F, technical</small></td>
             </tr>
             <tr data-category="adults">
               <th scope="row">Thu</th>
               <td class="time">19:00-20:30</td>
-              <td class="class-name">K1 &amp; Thai</td>
+              <td class="class-name">K1 &amp; Thai <small>Beginners, mixed M/F</small></td>
             </tr>
             <tr data-category="adults">
               <th scope="row">Fri</th>
               <td class="time">18:30-19:30</td>
-              <td class="class-name">K1 &amp; Thai</td>
+              <td class="class-name">K1 &amp; Thai <small>Beginners, mixed M/F</small></td>
             </tr>
             <tr data-category="adults">
               <th scope="row">Sat</th>
               <td class="time">10:00-11:00</td>
-              <td class="class-name">K1 &amp; Thai</td>
+              <td class="class-name">K1 &amp; Thai <small>Beginners, mixed M/F</small></td>
             </tr>
             <tr data-category="clinch">
               <th scope="row">Sun</th>
               <td class="time">11:30-12:30</td>
-              <td class="class-name">Sparring <small>Call first if new</small></td>
+              <td class="class-name">Sparring <small>Advanced, call first if new</small></td>
             </tr>
           </tbody>
         </table>
@@ -2391,11 +2507,106 @@
       </div>
     </section>
 
+    <section class="classes-section" id="classes" aria-labelledby="classesHeading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display" id="classesHeading">Classes.</h2>
+          <span class="section-index mono" aria-hidden="true">02 / 05</span>
+        </div>
+      </div>
+
+      <div class="class-grid">
+        <article class="class-card">
+          <img
+            src="assets/col-women-pads.jpg"
+            alt="Two members practising K1 and Muay Thai kicks on the mats"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>K1 &amp; Thai</h3>
+            <p class="class-meta">Beginners &amp; experienced, mixed M/F</p>
+            <p class="class-desc">Stance, footwork, punches, kicks, knees, pads, and defence. Kit available for beginners.</p>
+          </div>
+        </article>
+
+        <article class="class-card">
+          <img
+            src="assets/sc-car-push.jpg"
+            alt="Team Conflict members pushing a car during outdoor strength and conditioning"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>Strength &amp; Conditioning</h3>
+            <p class="class-meta">Tue 19:00-20:00, mixed M/F</p>
+            <p class="class-desc">Fighter conditioning circuits for stamina, power, and work rate.</p>
+          </div>
+        </article>
+
+        <article class="class-card">
+          <img
+            src="assets/col-clinch.jpg"
+            alt="Two fighters working Muay Thai clinch and knees in the gym"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>Clinch</h3>
+            <p class="class-meta">Thu 18:00-19:00, mixed M/F</p>
+            <p class="class-desc">Close-range Muay Thai grappling: control, frames, sweeps, and knees.</p>
+          </div>
+        </article>
+
+        <article class="class-card">
+          <img
+            src="assets/col-sparring.jpg"
+            alt="Muay Thai sparring rounds inside the Team Conflict ring"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>Sparring</h3>
+            <p class="class-meta">Sun 11:30-12:30, advanced</p>
+            <p class="class-desc">Controlled live rounds. Call a coach before joining first time.</p>
+          </div>
+        </article>
+
+        <article class="class-card">
+          <img
+            src="assets/bw-gloves.jpg"
+            alt="Boxing gloves hanging beside a leather heavy bag in the Team Conflict gym"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>Kids K1 &amp; Thai</h3>
+            <p class="class-meta">Mon 17:30-18:30, ages 7 to 12</p>
+            <p class="class-desc">Fundamentals for coordination, fitness, respect, and confidence. Ages 13+ join adults.</p>
+          </div>
+        </article>
+
+        <article class="class-card">
+          <img
+            src="assets/col-pt-pads.jpg"
+            alt="One-to-one Thai pad session at Team Conflict"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="class-copy">
+            <h3>1-on-1 PT &amp; Open Gym</h3>
+            <p class="class-meta">By arrangement, private coaching</p>
+            <p class="class-desc">1-hour tailored coaching. Open Gym included with Adults Unlimited.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section pricing" id="memberships" aria-labelledby="membershipHeading" tabindex="-1">
       <div class="wrap">
         <div class="section-head">
           <h2 class="display" id="membershipHeading">Memberships<br>&amp; PAYG.</h2>
-          <span class="section-index mono" aria-hidden="true">02 / 04</span>
+          <span class="section-index mono" aria-hidden="true">03 / 05</span>
         </div>
 
         <dl class="ledger">
@@ -2556,7 +2767,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="display" id="coachesHeading">Coaches.</h2>
-          <span class="section-index mono" aria-hidden="true">03 / 04</span>
+          <span class="section-index mono" aria-hidden="true">04 / 05</span>
         </div>
       </div>
 
@@ -2664,7 +2875,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="display">Visit us.</h2>
-        <span class="section-index mono" aria-hidden="true">04 / 04</span>
+        <span class="section-index mono" aria-hidden="true">05 / 05</span>
       </div>
 
       <div class="footer-main">
@@ -4817,6 +5028,7 @@
       curtain.classList.add("is-active");
       curtain.scrollTop = 0;
 
+      opponent = Math.random() < 0.5 ? luca : scott;
       resetFight(false);
 
       void curtain.offsetWidth;
