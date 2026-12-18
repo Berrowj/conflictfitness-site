@@ -477,6 +477,43 @@
       font-weight: 400;
     }
 
+    .reveal-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.04em;
+    }
+
+    .reveal-line {
+      display: inline-block;
+    }
+
+    @keyframes line-roll-out {
+      from {
+        opacity: 0;
+        transform: translateY(105%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero.is-revealed .reveal-line {
+      animation: line-roll-out 680ms var(--ease) backwards;
+    }
+
+    .hero.is-revealed .reveal-line-2 {
+      animation: line-roll-out 680ms var(--ease) 110ms backwards;
+    }
+
+    .hero.is-revealed .hero-lede {
+      animation: line-roll-out 640ms var(--ease) 220ms backwards;
+    }
+
+    .display.is-revealed {
+      animation: line-roll-out 560ms var(--ease) backwards;
+    }
+
     .hero-hud {
       position: relative;
       z-index: 8;
@@ -653,7 +690,7 @@
       line-height: 1.09;
       white-space: nowrap;
       color: var(--color-ink);
-      transition: transform 360ms var(--ease);
+      transition: transform 360ms var(--ease), opacity 240ms var(--ease);
     }
 
     .menu-link:nth-child(2) {
@@ -671,6 +708,63 @@
     .menu-link:nth-child(5) {
       margin-left: 16%;
     }
+
+    .menu-link:nth-child(6) {
+      margin-left: 20%;
+    }
+
+    .menu-roll {
+      display: inline-block;
+      overflow: hidden;
+      line-height: 1.09;
+      vertical-align: top;
+    }
+
+    .menu-roll-text {
+      position: relative;
+      display: inline-block;
+      transition: transform 420ms var(--ease);
+    }
+
+    .menu-roll-text::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      color: var(--color-accent);
+    }
+
+    .menu-link:hover .menu-roll-text,
+    .menu-link:focus-visible .menu-roll-text,
+    .menu-link:active .menu-roll-text {
+      transform: translateY(-100%);
+    }
+
+    .menu-nav:has(.menu-link:hover) .menu-link:not(:hover),
+    .menu-nav:has(.menu-link:focus-visible) .menu-link:not(:focus-visible) {
+      opacity: 0.34;
+    }
+
+    @keyframes menu-rise {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-overlay.is-animating .menu-link {
+      animation: menu-rise 480ms var(--ease) var(--stagger, 0ms) backwards;
+    }
+
+    .menu-overlay.is-animating .menu-link:nth-child(2) { --stagger: 45ms; }
+    .menu-overlay.is-animating .menu-link:nth-child(3) { --stagger: 90ms; }
+    .menu-overlay.is-animating .menu-link:nth-child(4) { --stagger: 135ms; }
+    .menu-overlay.is-animating .menu-link:nth-child(5) { --stagger: 180ms; }
+    .menu-overlay.is-animating .menu-link:nth-child(6) { --stagger: 225ms; }
 
     .menu-link .icon {
       width: .34em;
@@ -982,6 +1076,11 @@
       right: clamp(20px, 2.4vw, 44px);
       left: clamp(20px, 2.4vw, 44px);
       bottom: clamp(24px, 3vw, 52px);
+      transition: transform 360ms var(--ease);
+    }
+
+    .class-card:hover .class-copy {
+      transform: translateY(-6px);
     }
 
     .class-copy h3 {
@@ -2195,6 +2294,10 @@
       .filter:hover,
       .menu-link:hover,
       .menu-link:focus-visible,
+      .menu-link:hover .menu-roll-text,
+      .menu-link:focus-visible .menu-roll-text,
+      .menu-link:active .menu-roll-text,
+      .class-card:hover .class-copy,
       .motion-control:hover .motion-symbol {
         transform: none;
       }
@@ -2344,27 +2447,27 @@
         <nav class="menu-nav" aria-label="Main navigation">
           <a class="menu-link" href="#timetable" data-preview="assets/col-josh-coaching.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Timetable
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Timetable">Timetable</span></span>
           </a>
           <a class="menu-link" href="#classes" data-preview="assets/col-women-pads.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Classes
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Classes">Classes</span></span>
           </a>
           <a class="menu-link" href="#memberships" data-preview="assets/col-pt-pads.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Memberships
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Memberships">Memberships</span></span>
           </a>
           <a class="menu-link" href="#kids-pt" data-preview="assets/col-woman-ring.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Kids &amp; PT
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Kids &amp; PT">Kids &amp; PT</span></span>
           </a>
           <a class="menu-link" href="#coaches" data-preview="assets/coach-josh.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Coaches
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Coaches">Coaches</span></span>
           </a>
           <a class="menu-link" href="#visit" data-preview="assets/sc-rower-smile.jpg">
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-            Visit
+            <span class="menu-roll"><span class="menu-roll-text" data-label="Visit">Visit</span></span>
           </a>
         </nav>
 
@@ -2402,7 +2505,10 @@
 
       <div class="hero-stage">
         <div class="hero-copy">
-          <h1 class="hero-display" id="heroHeading">Muay Thai &amp; Kickboxing</h1>
+          <h1 class="hero-display" id="heroHeading">
+            <span class="reveal-mask"><span class="reveal-line">Muay Thai &amp;</span></span>
+            <span class="reveal-mask"><span class="reveal-line reveal-line-2">Kickboxing</span></span>
+          </h1>
           <p class="hero-lede">All levels welcome in Old Woking. Check our classes below.</p>
         </div>
       </div>
@@ -3051,8 +3157,34 @@
       menuLinks.forEach((link) => {
         const preview = () => showPreview(link.dataset.preview);
         link.addEventListener("pointerenter", preview);
+        link.addEventListener("pointerdown", preview);
         link.addEventListener("focus", preview);
       });
+
+      const heroSection = document.querySelector(".hero");
+      function revealHero() {
+        if (!heroSection || reducedMotion.matches) return;
+        heroSection.classList.remove("is-revealed");
+        void heroSection.offsetWidth;
+        heroSection.classList.add("is-revealed");
+      }
+
+      window.addEventListener("conflict:enter-gym", revealHero);
+      if (new URLSearchParams(location.search).has("skip")) {
+        revealHero();
+      }
+
+      if ("IntersectionObserver" in window && !reducedMotion.matches) {
+        const headings = document.querySelectorAll("main .display, footer .display");
+        const headingObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.2 });
+        headings.forEach((h) => headingObserver.observe(h));
+      }
 
       menuButton.addEventListener("click", () => {
         if (menu.open) return;
@@ -3061,6 +3193,11 @@
         menuPreview.classList.remove("reveal");
         menu.showModal();
         menu.scrollTop = 0;
+        menu.classList.remove("is-animating");
+        if (!reducedMotion.matches) {
+          void menu.offsetWidth;
+          menu.classList.add("is-animating");
+        }
         menuButton.setAttribute("aria-expanded", "true");
         closeMenu.focus({ preventScroll: true });
         menuLinks.forEach((link) => preloadPreview(link.dataset.preview));
@@ -5000,6 +5137,7 @@
       clearInputs();
       closing = true;
       curtain.classList.remove("is-visible");
+      window.dispatchEvent(new CustomEvent("conflict:enter-gym"));
 
       if (immediate || motion.matches) {
         finishDismiss();
