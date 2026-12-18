@@ -4469,7 +4469,7 @@
     let positions = [72, 168];
     let hp = [100, 100];
     let trailingHp = [100, 100];
-    let special = 100;
+    let special = 25;
     let flashes = [0, 0];
     let sparks = [];
     let flash = 0;
@@ -4480,7 +4480,7 @@
     let playerHurt = 0;
     let oppHurt = 0;
     let oppBlock = 0;
-    let aiCooldown = 26;
+    let aiCooldown = 12;
     let aiRetreat = 0;
 
     const input = { left: false, right: false, block: false };
@@ -4507,7 +4507,7 @@
       positions = [72, 168];
       hp = [100, 100];
       trailingHp = [100, 100];
-      special = 100;
+      special = 25;
       flashes = [0, 0];
       sparks = [];
       flash = 0;
@@ -4517,7 +4517,7 @@
       playerHurt = 0;
       oppHurt = 0;
       oppBlock = 0;
-      aiCooldown = 24;
+      aiCooldown = 12;
       aiRetreat = 0;
       renderFrame();
     }
@@ -4645,7 +4645,11 @@
       hp[victimIdx] = Math.max(0, hp[victimIdx] - dealt);
       flashes[victimIdx] = blocked ? 1 : 3;
       if (attackerIdx === 0 && !blocked) {
-        special = Math.min(100, special + (strong ? 0 : 12));
+        special = Math.min(100, special + (strong ? 0 : 8));
+      } else if (victimIdx === 0 && blocked) {
+        special = Math.min(100, special + 6);
+      } else if (victimIdx === 1 && blocked) {
+        aiCooldown = Math.min(aiCooldown, 4);
       }
       if (!blocked) {
         if (victimIdx === 0) playerHurt = strong ? 9 : 6;
@@ -4717,7 +4721,7 @@
 
       // Active 30-second fight
       timeLeftTicks = Math.max(0, timeLeftTicks - 1);
-      special = Math.min(100, special + 1.4);
+      special = Math.min(100, special + 0.55);
 
       if (timeLeftTicks === 0) {
         if (hp[0] >= hp[1]) {
@@ -4746,16 +4750,16 @@
         if (playerMove.type === "punch") {
           if (!playerMove.hitDone && playerMove.t === playerMove.hitTick) {
             playerMove.hitDone = true;
-            applyStrike(0, 6, 52, 2, false, false);
+            applyStrike(0, 5, 52, 2, false, false);
           } else if (!playerMove.hit2Done && playerMove.t === playerMove.hit2Tick) {
             playerMove.hit2Done = true;
-            applyStrike(0, 6, 54, 4, false, false);
+            applyStrike(0, 5, 54, 4, false, false);
           }
         } else if (!playerMove.hitDone && playerMove.t === playerMove.hitTick) {
           playerMove.hitDone = true;
-          if (playerMove.type === "kick") applyStrike(0, 12, 62, 7, false, false);
-          else if (playerMove.type === "knee") applyStrike(0, 9, 48, 4, false, true);
-          else if (playerMove.type === "special") applyStrike(0, 20, 68, 11, true, false);
+          if (playerMove.type === "kick") applyStrike(0, 9, 62, 7, false, false);
+          else if (playerMove.type === "knee") applyStrike(0, 7, 48, 4, false, true);
+          else if (playerMove.type === "special") applyStrike(0, 16, 68, 11, true, false);
         }
         if (playerMove && playerMove.t >= playerMove.dur) {
           playerMove = null;
@@ -4771,49 +4775,49 @@
         if (oppMove.type === "punch") {
           if (!oppMove.hitDone && oppMove.t === oppMove.hitTick) {
             oppMove.hitDone = true;
-            applyStrike(1, 5, 50, 2, false, false);
+            applyStrike(1, 6, 50, 2, false, false);
           } else if (!oppMove.hit2Done && oppMove.t === oppMove.hit2Tick) {
             oppMove.hit2Done = true;
-            applyStrike(1, 5, 52, 3, false, false);
+            applyStrike(1, 6, 52, 3, false, false);
           }
         } else if (!oppMove.hitDone && oppMove.t === oppMove.hitTick) {
           oppMove.hitDone = true;
-          if (oppMove.type === "teep") applyStrike(1, 7, 58, 6, false, true);
-          else if (oppMove.type === "low") applyStrike(1, 8, 56, 4, false, true);
-          else if (oppMove.type === "kick") applyStrike(1, 8, 58, 5, false, false);
+          if (oppMove.type === "teep") applyStrike(1, 9, 60, 7, false, true);
+          else if (oppMove.type === "low") applyStrike(1, 10, 58, 5, false, true);
+          else if (oppMove.type === "kick") applyStrike(1, 11, 60, 6, true, false);
         }
         if (oppMove && oppMove.t >= oppMove.dur) {
           oppMove = null;
-          aiCooldown = 22 + Math.floor(Math.random() * 16);
-          if (Math.random() < 0.4) aiRetreat = 10;
+          aiCooldown = 9 + Math.floor(Math.random() * 11);
+          if (Math.random() < 0.25) aiRetreat = 7;
         }
       } else if (oppHurt <= 1 && oppBlock === 0) {
         if (aiRetreat > 0) {
           aiRetreat--;
           positions[1] = Math.min(212, positions[1] + 1.4);
         } else if (dist > 50) {
-          positions[1] = Math.max(positions[0] + 24, positions[1] - 1.9);
+          positions[1] = Math.max(positions[0] + 24, positions[1] - 2.3);
         } else if (dist < 34) {
           positions[1] = Math.min(212, positions[1] + 1.3);
         }
 
-        // Occasional guard reaction when Josh starts swinging
-        if (playerMove && playerMove.t === 2 && Math.random() < 0.16 && dist < 66) {
-          oppBlock = 10;
+        // Active guard reaction when Josh starts swinging
+        if (playerMove && (playerMove.t === 2 || playerMove.t === 3) && Math.random() < 0.38 && dist < 68) {
+          oppBlock = 11;
         } else {
           aiCooldown--;
-          if (aiCooldown <= 0 && dist <= 56) {
+          if (aiCooldown <= 0 && dist <= 59) {
             const roll = Math.random();
             if (opponent === scott) {
               // Scott: crisp 1-2 boxing and heavy low kicks
-              if (roll < 0.50) oppMove = { type: "punch", t: 0, dur: 14, hitTick: 6, hit2Tick: 10, hitDone: false, hit2Done: false };
-              else if (roll < 0.85) oppMove = { type: "low", t: 0, dur: 15, hitTick: 8, hitDone: false };
-              else oppMove = { type: "kick", t: 0, dur: 16, hitTick: 8, hitDone: false };
+              if (roll < 0.45) oppMove = { type: "punch", t: 0, dur: 12, hitTick: 5, hit2Tick: 9, hitDone: false, hit2Done: false };
+              else if (roll < 0.80) oppMove = { type: "low", t: 0, dur: 13, hitTick: 6, hitDone: false };
+              else oppMove = { type: "kick", t: 0, dur: 14, hitTick: 7, hitDone: false };
             } else {
               // Luca: fast teeps and high kicks
-              if (roll < 0.40) oppMove = { type: "teep", t: 0, dur: 15, hitTick: 8, hitDone: false };
-              else if (roll < 0.72) oppMove = { type: "kick", t: 0, dur: 16, hitTick: 8, hitDone: false };
-              else oppMove = { type: "punch", t: 0, dur: 14, hitTick: 6, hit2Tick: 10, hitDone: false, hit2Done: false };
+              if (roll < 0.35) oppMove = { type: "teep", t: 0, dur: 13, hitTick: 6, hitDone: false };
+              else if (roll < 0.70) oppMove = { type: "kick", t: 0, dur: 14, hitTick: 7, hitDone: false };
+              else oppMove = { type: "punch", t: 0, dur: 12, hitTick: 5, hit2Tick: 9, hitDone: false, hit2Done: false };
             }
           }
         }
